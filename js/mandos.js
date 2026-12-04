@@ -22,7 +22,7 @@ const Mandos = (() => {
 
   let alPulsarMando = () => {};
   function leeMandos(v) {
-    const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(p => p && p.connected) : [];
+    const pads = window.__androidPads || (navigator.getGamepads ? [...navigator.getGamepads()].filter(p => p && p.connected) : []);
     hayMando = pads.length > 0;
     pads.slice(0, 2).forEach((p, n) => {
       const T = TECLAS[n];

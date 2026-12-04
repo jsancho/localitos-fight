@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+ namespace 'com.jsancho.localitosfight'
+ compileSdk 35
+ defaultConfig { applicationId 'com.jsancho.localitosfight'; minSdk 25; targetSdk 32; versionCode 1; versionName '1.0' }
+ sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('gameAssets')] } }
+}
+tasks.register('copyGame', Sync) {
+ from(rootProject.projectDir.parentFile) { include 'index.html', 'js/**', 'fondos/**', 'sprites/**' }
+ into layout.buildDirectory.dir('gameAssets')
+}
+tasks.named('preBuild').configure { dependsOn 'copyGame' }
